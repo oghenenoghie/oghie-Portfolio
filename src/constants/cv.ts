@@ -97,7 +97,7 @@ export const cv = {
       meta: 'Freelance & Client Projects · 2024 – Present',
       bullets: [
         'Designed, built and shipped client systems end to end: requirements, data modelling, APIs, UI, security, CI/CD and hosting.',
-        'Delivered 3+ client websites and applications, including an enterprise learning management system and a corporate advisory platform.',
+        'Delivered 5+ client systems, including an enterprise learning management system, a training-booking platform, a corporate advisory site, a B2B marine-parts marketplace and an art marketplace.',
         'Wrote a SKILL.md engineering guide for each repository, recording architecture decisions, conventions and domain rules so that projects stay maintainable.',
       ],
     },
@@ -109,6 +109,16 @@ export const cv = {
         'Built an enterprise learning management system that runs courses, trainers, trainees, schedules, attendance, assessments and training records.',
         'Implemented multi-tenancy with an Eloquent global scope and a BelongsToSchool trait, plus five roles managed through spatie/laravel-permission.',
         'Set up CI/CD from GitHub Actions to cPanel over SSH for the API, with the Next.js frontend deployed on Vercel.',
+      ],
+    },
+    {
+      title: 'IFSNG Training Platform',
+      meta: 'Institute for Fiscal Studies Nigeria (client) · Live, ongoing client revisions',
+      stack: ['FastAPI', 'Neon PostgreSQL', 'Next.js', 'Brevo', 'Railway', 'Vercel'],
+      bullets: [
+        'Built the public training site: guest booking against published programmes and cohorts, with capacity checks and manual payment verification by staff.',
+        'Ran a separate FastAPI email worker that drains a Postgres outbox through Brevo and retries failed deliveries, so a booking is never lost when email is down.',
+        'Deployed the API and the worker as two independent Railway services, with the frontend on Vercel.',
       ],
     },
     {
@@ -125,18 +135,18 @@ export const cv = {
 
   projects: [
     {
-      title: 'Plutus — Compliance-native HR & Payroll Platform',
-      meta: 'In progress',
-      stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL RLS', 'FastAPI', 'SQLAlchemy', 'pnpm monorepo'],
+      title: 'Plutus — Multi-Country Accounting, Payroll & HR Platform',
+      meta: 'Completed · Cloud and Desktop editions',
+      stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'Next.js', 'Railway'],
       bullets: [
-        'Built a payroll engine for Nigerian statutory schemes (PAYE, pension, NHF, NHIS, NSITF, ITF, WHT). Every rule is stored as effective-dated, versioned data and none is hardcoded.',
-        'Stored all money as integer kobo (bigint) and scaled rates in parts per million, so pay runs have no floating-point drift. Payroll and statutory records are append-only.',
-        'Enforced seven organisation roles with Row-Level Security across 89 tables and required TOTP MFA for super admins. The schema is built from 117 migrations and gated by a two-job CI pipeline.',
-        'Proved an offline desktop edition on embedded Postgres (PGlite) and built a parallel FastAPI backend with session-scoped RLS, deployed on Railway.',
+        'Built a country-neutral payroll engine over typed, effective-dated rule sets, each with an approval record and a cited source. Nigeria parity is proven to the kobo, and The Gambia, Rwanda, Kenya, Ghana and Côte d’Ivoire run on the same engine.',
+        'Made the platform fail closed: where a statutory figure is conflicting or unknown, the organisation enters it under Tax Settings and payroll is refused until it has.',
+        'Delivered double-entry accounting (VAT, WHT, CIT, year-end close, bank reconciliation), nine-section analytics with CSV, XLSX and PDF export, and inventory, on 112 Alembic migrations and 150 test modules.',
+        'Shipped a Desktop edition with Windows, macOS and Linux installers that runs the same backend code on an embedded Postgres under row-level security.',
       ],
       links: [
-        { label: 'Live demo', href: 'https://hr-payroll-wagebook.vercel.app' },
-        { label: 'Source', href: 'https://github.com/oghenenoghie/hr-payroll' },
+        { label: 'Website', href: 'https://www.plutusbiztech.com' },
+        { label: 'Source', href: 'https://github.com/oghenenoghie/plutus-hr-system' },
       ],
     },
     {

@@ -6,8 +6,16 @@ export interface CurrentlyBuildingItem {
 // What I'm actively working on right now - edit freely as priorities change.
 export const currentlyBuilding: CurrentlyBuildingItem[] = [
   {
-    title: 'HR & Payroll Management System (Plutus)',
-    text: 'Extending statutory payroll compliance coverage and the accounting layer (AP/AR, general ledger, bank reconciliation) on a Next.js + Supabase monorepo.',
+    title: 'Plutus Technologies - Cloud & Desktop Editions',
+    text: 'Plutus is complete and shipping. I am now maintaining it and extending its accounting, analytics and multi-country payroll coverage across the Cloud web app and the Windows, macOS and Linux Desktop builds.',
+  },
+  {
+    title: 'IFSNG Training Platform',
+    text: 'Working through client change requests on the Institute for Fiscal Studies Nigeria training site: course calendars, guest booking and the Postgres-backed email worker on Railway.',
+  },
+  {
+    title: 'Intelligent CBT Platform',
+    text: 'Building AI-assisted school exams on FastAPI and Next.js, with questions drafted by Claude only from school-approved materials and a web and offline desktop client planned.',
   },
   {
     title: 'AI-Assisted Software Development',

@@ -39,47 +39,132 @@ export const projects: Project[] = [
   {
     id: 0,
     slug: 'hr-payroll',
-    title: 'HR & Payroll Management System (Plutus)',
-    type: 'Business Platform / Compliance Engine',
+    title: 'Plutus - Multi-Country Accounting, Payroll & HR Platform',
+    type: 'Business Platform / Compliance Engine (Completed)',
     description:
-      'Compliance-native payroll and HR platform for Nigeria, with a versioned statutory rules engine, database-level role security, and integer-precision payroll math.',
+      'A compliance-native accounting, payroll and HR platform sold in Cloud and Desktop editions: a FastAPI backend with a country-neutral, effective-dated rules engine, payroll in six countries, double-entry books and analytics.',
     image: '/images/projects/hr-payroll.webp',
-    tags: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Row-Level Security', 'REST API', 'Authentication'],
-    source: 'https://github.com/oghenenoghie/hr-payroll',
-    visit: 'https://hr-payroll-wagebook.vercel.app',
+    tags: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Next.js', 'Row-Level Security', 'Desktop app'],
+    source: 'https://github.com/oghenenoghie/plutus-hr-system',
+    visit: 'https://www.plutusbiztech.com',
     featured: true,
     caseStudy: {
       overview:
-        'Plutus (shipped as the Wagebook app) is a compliance-native HR and payroll platform for Nigeria, built on the Nigeria Tax Act framework effective 1 January 2026. Beyond payroll, it covers the full employer surface - employees, departments, branches, org chart, recruitment, leave & attendance, loans & advances, expenses, benefits, performance, learning, e-signature, and a full accounting layer (accounts payable/receivable, general ledger, bank reconciliation, fixed assets, budgets).',
+        'Plutus is the product of Plutus Technologies: accounting, payroll and HR for Nigeria and the wider region, built on the Nigeria Tax Act framework effective 1 January 2026. It ships in two editions - Cloud (a web app) and Desktop (Windows, macOS and Linux installers that run the same code on an embedded Postgres) - and covers double-entry books with VAT, WHT, CIT and the development levy, payroll, HR, inventory and analytics. Payroll runs in six countries: Nigeria, The Gambia, Rwanda, Kenya, Ghana and Côte d’Ivoire.',
       problem:
-        "Nigeria's payroll compliance landscape changed fundamentally in 2026, when four new Acts replaced the old Personal Income Tax Act and rewrote how employers calculate, withhold and remit tax. Most employers still run payroll on spreadsheets or tools built for the old code, and the reform raised the cost of getting it wrong - new PAYE bands, mandatory Tax IDs, and a digitally-enabled Revenue Service that cross-references payroll against bank records.",
+        'Nigeria rewrote its tax code in 2026, and employers still running payroll and books on spreadsheets or tools built for the old rules faced higher stakes: new PAYE bands, mandatory Tax IDs and tighter cross-checking. Expanding beyond one country multiplies the problem, because every jurisdiction has its own bands, contributions and levies, and a wrong figure quietly produces a wrong payslip.',
       solution:
-        'A monorepo product where the statutory compliance engine is a separate, pure-TypeScript package sitting over a common payroll core. Rates, reliefs and thresholds live in a central, effective-dated rule set rather than as hardcoded numbers, so a law change is a version bump instead of a rewrite - and historical pay runs stay reproducible against the rules that were in force at the time.',
+        'A rules layer over a common payroll and accounting core. Each country is a typed, effective-dated rule set with an approval record and a cited source on every rule, so a law change is a new rule version rather than a code change. The country-neutral engine reproduces Nigeria to the kobo, and where a figure is conflicting or unknown the platform fails closed: the organisation enters it under Tax Settings, and payroll is refused until it has.',
       keyFeatures: [
-        'Automatic PAYE, pension, NHF, NHIS, NSITF, ITF and withholding-tax calculation, filing and remittance tracking',
-        'Multi-frequency payroll runs with itemised digital payslips, arrears, bonuses and 13th-month handling',
-        'Cumulative PAYE recalculation whenever pay changes mid-year',
-        'Tax-ID validation gating that flags workers before a run, not after an audit',
-        'Full employer surface: recruitment, leave & attendance, loans & advances, expenses, benefits, performance, learning',
-        'A real accounting layer: accounts payable/receivable, chart of accounts, general ledger, bank reconciliation, fixed assets, budgets',
-        'Employment-contract e-signature and employee/manager self-service',
+        'Country-neutral payroll engine with Nigeria parity proven to the kobo, plus approved rule sets for The Gambia, Rwanda, Kenya, Ghana and Côte d’Ivoire',
+        'Tax Settings: each organisation enters its own figures, effective-dated, append-only and audited',
+        'Double-entry accounting with VAT, WHT, CIT and the development levy, maker-checker manual journals, accounting periods and year-end close',
+        'Bank statement import, split matching and payroll payment reconciliation',
+        'Analytics & Insights across nine sections, with drill-down to source records and CSV, XLSX and PDF export',
+        'Inventory and stock control, expense claims with per-category policy limits, and an employee self-service area',
+        'Desktop edition with installers for Windows, macOS and Linux, plus a public marketing and documentation site',
       ],
-      techStack: ['Next.js 16 (App Router)', 'React 19', 'TypeScript (strict)', 'Tailwind CSS v4', 'Supabase (Postgres, Auth, Storage)', 'Vitest', 'pnpm workspaces', 'GitHub Actions CI'],
+      techStack: [
+        'Python 3.12',
+        'FastAPI',
+        'Pydantic 2',
+        'SQLAlchemy 2 + Alembic',
+        'PostgreSQL',
+        'pytest, Ruff, mypy',
+        'Next.js 16 (App Router)',
+        'Tailwind CSS v4',
+        'Playwright',
+        'Railway',
+        'GitHub Actions CI',
+      ],
       architecture:
-        'A pnpm monorepo: the Next.js app consumes two internal packages - a statutory compliance engine (pure TypeScript, zero runtime dependencies) and a core package for organisation roles and Row-Level Security helpers. Rule versions live as effective-dated data files, not code.',
+        'Separate repositories for the FastAPI backend, the Next.js Cloud frontend, the Desktop backend and frontend, and the marketing site. The Desktop backend runs the same code and migrations as the Cloud backend, plus a desktop entry point that migrates an embedded Postgres and serves as an ordinary role under row-level security. The country engine lives in its own package of the backend: typed rule sets, the pure payroll calculation, postings and indirect-tax logic, reached only through a registry.',
       database:
-        'PostgreSQL via Supabase, with schema, Row-Level Security policies and Postgres functions all defined as ordered SQL migrations. Every change replays every migration against a fresh database in CI - a migration that does not apply cleanly from scratch fails the build.',
-      api: "Application logic runs through Next.js route handlers backed by Supabase's Postgres client, with the compliance engine invoked as an internal package rather than a separate network service.",
+        'PostgreSQL through SQLAlchemy 2, with 112 Alembic migrations. Money is held in integer minor units and formatted per currency, including currencies with no minor unit (RWF, XOF). Tenant isolation uses row-level security keyed on per-request session settings.',
+      api:
+        'A versioned REST API under /api/v1. Analytics endpoints share one validated filter set across sections, and every figure is computed on the server; the frontend only formats and draws it.',
       authAndAuthorization:
-        'Supabase Auth with the SSR cookie pattern, invite-link onboarding, and TOTP MFA. Authorization is enforced at the database layer via Row-Level Security across a seven-role tenancy model (admin, payroll manager, HR manager, accountant, department manager, auditor, employee), so access control cannot be bypassed by calling the API directly.',
+        'Self-issued JWT access and refresh token pairs, argon2 password hashing and TOTP MFA. Permissions are role-based with department scope, and analytics alone adds ten permissions with documented role defaults.',
       security:
-        'All monetary values are stored as integer minor units (kobo) with rates as parts-per-million, so no floating-point number ever touches a payslip. Pay-run reversal is gated on acknowledged statutory remittance, so a run cannot be undone once money has left the building. Row-Level Security policies scope every query to what a role is allowed to see, and salary figures are masked outside authorized roles.',
+        'Unapproved country figures fail closed instead of defaulting. Analytics responses are private and uncached, and every export is audited. The suite has 150 test modules, including golden tests that hold the engine to Nigeria payroll results, run in CI with Ruff and mypy.',
       challenges:
-        'Keeping statutory calculations correct under a brand-new, still-settling legal framework meant treating every rate and threshold as versioned, sourced data rather than a constant - and building a CI job that proves the database migrations replay cleanly from nothing, on every single change.',
+        'Generalising a Nigeria-specific payroll calculation into a country-neutral engine without moving a single naira: the old path stayed live while the new one was held to parity with it. The other five countries run on rules approved by Plutus Technologies from drafted sources without a local tax adviser review, so conflicting figures are surfaced to the organisation rather than guessed.',
       whatILearned:
-        'How to design a compliance system so a change in the law is a data update, not an application rewrite - and why integer money and effective-dated rule versions matter once payroll runs need to stay reproducible months later.',
+        'How to build a compliance product so that a missing or disputed figure stops the calculation instead of producing a plausible wrong answer, and how to keep one calculation core honest across several jurisdictions.',
       futureImprovements:
-        'Ghana (SSNIT) and Kenya (NSSF, SHIF) statutory rule sets are on the roadmap, since the compliance engine is designed as a rules layer over a common core rather than a new platform per country.',
+        'Opening the Cloud edition beyond testing (it is deployed and completed, with access by request through the Plutus website) and approved VAT, withholding-tax and corporate-tax rates for the five non-Nigerian countries, which still fail closed.',
+    },
+  },
+  {
+    id: 14,
+    slug: 'ifs-lms',
+    title: 'IFS LMS - Enterprise Learning Management System',
+    type: 'Client Application - Enterprise LMS (Delivered)',
+    description:
+      'A delivered learning management system for the Institute for Fiscal Studies Nigeria: a Laravel REST API and a Next.js frontend covering courses, trainers, trainees, schedules, attendance and assessments, with multi-tenancy and five roles.',
+    image: '/images/projects/ifs-lms.webp',
+    tags: ['Laravel', 'PHP', 'MySQL', 'Next.js', 'Multi-tenancy', 'GitHub Actions'],
+    source: 'https://github.com/oghenenoghie/folad_lms',
+    featured: true,
+    caseStudy: {
+      overview:
+        'IFS LMS is the learning management system I delivered for the Institute for Fiscal Studies Nigeria. A Laravel REST API serves a Next.js App Router frontend, and together they run courses, trainers, trainees, schedules, attendance, assessments and training records.',
+      problem:
+        'A training institute needs one system of record for who is teaching what, who attended and how they were assessed, with every school or unit seeing only its own data.',
+      solution:
+        'A Laravel 13 REST API with role-based permissions and tenant scoping, consumed by a Next.js frontend, with deployment automated from GitHub.',
+      keyFeatures: [
+        'Course, trainer and trainee management with schedules and attendance',
+        'Assessments and training records',
+        'Five roles managed through spatie/laravel-permission',
+        'Multi-tenancy through an Eloquent global scope and a BelongsToSchool trait',
+      ],
+      techStack: ['Laravel 13 REST API', 'PHP', 'MySQL', 'Next.js (App Router)', 'spatie/laravel-permission', 'GitHub Actions', 'Vercel', 'cPanel/SSH'],
+      architecture:
+        'A Laravel REST API on cPanel hosting and a separate Next.js frontend on Vercel. GitHub Actions deploys the API to cPanel over SSH.',
+      database: 'MySQL, with tenant isolation applied in the application layer through an Eloquent global scope.',
+      api: NOT_DOCUMENTED,
+      authAndAuthorization: 'Five roles managed with spatie/laravel-permission, with every query scoped to the current school by the BelongsToSchool trait.',
+      security: NOT_DOCUMENTED,
+      challenges: NOT_DOCUMENTED,
+      whatILearned: NOT_DOCUMENTED,
+      futureImprovements: NOT_DOCUMENTED,
+    },
+  },
+  {
+    id: 15,
+    slug: 'ifsng-training-platform',
+    title: 'IFSNG Training Platform - Course Booking & Email Worker',
+    type: 'Client Website - Training Booking Platform',
+    description:
+      'The public training site for the Institute for Fiscal Studies Nigeria: guest course booking against live cohort capacity, staff payment verification, and a separate email worker that drains a Postgres outbox through Brevo.',
+    image: '/images/projects/ifsng-training.webp',
+    tags: ['Python', 'FastAPI', 'Next.js', 'Neon PostgreSQL', 'Railway', 'Brevo'],
+    caseStudy: {
+      overview:
+        'The IFSNG training platform lets visitors browse published programmes and cohorts and book places as guests, while staff verify payment and run attendance and certificate operations from an admin area. A Next.js frontend on Vercel talks to a FastAPI training API, and a second FastAPI service sends the email.',
+      problem:
+        'A training institute taking bookings by hand loses track of capacity, payment status and confirmations. The booking flow also had to match how the institute actually collects fees: by bank transfer and manual verification, not an online checkout.',
+      solution:
+        'A booking lifecycle that validates availability and capacity, stores the booking and delegate records, and queues a confirmation email before any human is involved. Staff then verify payment evidence and mark the booking paid, and attendance and certificates follow.',
+      keyFeatures: [
+        'Guest booking against published programmes and cohorts, with capacity and availability checks',
+        'Confirmation emails carrying the booking reference, fee and payment instructions',
+        'Staff payment verification and attendance and certificate operations in an admin area',
+        'An email outbox worker that retries failed deliveries',
+      ],
+      techStack: ['Python', 'FastAPI', 'Neon PostgreSQL', 'Brevo (transactional email)', 'Next.js', 'Railway', 'Vercel', 'Docker'],
+      architecture:
+        'Two independent Railway services deployed from main - the training API and the email worker, each with its own Dockerfile and health check - plus a separate Next.js frontend on Vercel. The browser never connects to the database directly.',
+      database:
+        'Neon PostgreSQL with numbered SQL migrations. The email queue is a database outbox table that the worker drains, so a booking is never lost when the mail provider is down. A migration removed an obsolete gateway-backed booking path and constrains payments to manual verification.',
+      api: 'A FastAPI training API with a health endpoint, called by the frontend; admin and mailer calls are protected by separate tokens.',
+      authAndAuthorization: 'Admin and mailer access use separate secret tokens held in server-side environment variables.',
+      security:
+        'Secrets live only in Railway and Vercel server-side variables, and populated environment files are never committed. The browser has no direct database access.',
+      challenges: NOT_DOCUMENTED,
+      whatILearned: NOT_DOCUMENTED,
+      futureImprovements: NOT_DOCUMENTED,
     },
   },
   {
@@ -325,6 +410,44 @@ export const projects: Project[] = [
       whatILearned: NOT_DOCUMENTED,
       futureImprovements:
         'Online checkout behind a single payment-provider interface (Stripe internationally, Paystack/Flutterwave in Nigeria, Tap/MyFatoorah in the Gulf) and email notifications through Resend - both planned in the project brief but not yet wired.',
+    },
+  },
+  {
+    id: 16,
+    slug: 'aqvessa-corporate-site',
+    title: 'AQVESSA - Corporate Website & Design System',
+    type: 'Company Website - Technology Holding',
+    description:
+      'The corporate site for AQVESSA LIMITED, a Nigerian technology company: a hairline-and-token design system, a strict Content Security Policy, and automated checks on the site copy itself.',
+    image: '/images/projects/aqvessa.webp',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vitest', 'Design system'],
+    source: 'https://github.com/oghenenoghie/aqvessa',
+    visit: 'https://www.aqvessa.org',
+    caseStudy: {
+      overview:
+        'The public site for AQVESSA LIMITED, a Nigerian-incorporated company working in software engineering, technology services, digital services, commerce and research. It presents the company, its business areas and its products, including Plutus (shown as completed) and the Intelligent CBT platform (under development).',
+      problem:
+        'A young technology company needs a site that reads as credible without leaning on claims it cannot show, and that stays consistent as pages and products are added.',
+      solution:
+        'A Next.js site governed by a written brand document: lines and hairlines instead of shadows, a small set of radii, palette tokens, fixed short motion durations, and no bouncing, looping or parallax. Copy is held to the same discipline and checked by tests.',
+      keyFeatures: [
+        'Company, business-area and product pages, with project stages shown honestly (for example, Plutus completed and Intelligent CBT under development)',
+        'A brand and design-system document that is the source of truth for tokens, radii and motion',
+        'A Content Security Policy that only allows scripts, images and fonts from the site itself',
+        'Vitest checks on the site copy that reject exclamation marks, emoji, superlatives and American spellings',
+      ],
+      techStack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'shadcn/ui registry', 'Vitest'],
+      architecture:
+        'A single Next.js app under web/corporate-site in the repository, driven by structured content files, with the brand rules kept alongside the code.',
+      database: 'No database; the site is content-driven.',
+      api: NOT_DOCUMENTED,
+      authAndAuthorization: 'Not applicable - a public marketing site.',
+      security:
+        'The Content Security Policy blocks remote scripts, images and fonts, so any component that needs them must be served from the site or the policy changed deliberately.',
+      challenges:
+        'Keeping the copy and visuals within the brand rules mechanically rather than by review alone, by testing the content files for banned patterns.',
+      whatILearned: NOT_DOCUMENTED,
+      futureImprovements: NOT_DOCUMENTED,
     },
   },
   {

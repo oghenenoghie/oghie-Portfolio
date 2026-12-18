@@ -11,7 +11,7 @@ export const experienceTimeline: ExperienceEntry[] = [
   },
   {
     year: '2026',
-    text: 'Focused on backend systems, APIs, business applications and application security - including a compliance-native HR & payroll platform with database-level authorization and a versioned statutory rules engine.',
+    text: 'Focused on backend systems, APIs, business applications and application security. Completed Plutus, a compliance-native accounting, payroll and HR platform with a versioned, multi-country rules engine, shipped in Cloud and Desktop editions. Delivered an enterprise LMS and a training-booking platform for the Institute for Fiscal Studies Nigeria, and shipped live B2B and art marketplaces.',
   },
   { year: 'Future', text: 'Building scalable, AI-enabled software systems and deepening cloud & security engineering skills.' },
 ];

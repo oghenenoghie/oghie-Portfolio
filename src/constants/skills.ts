@@ -7,20 +7,20 @@ export interface SkillCategory {
 // See `exploringSkills` below for target-role technologies not yet demonstrated.
 export const skillCategories: SkillCategory[] = [
   { title: 'Languages', items: ['Python', 'PHP', 'JavaScript', 'TypeScript', 'SQL'] },
-  { title: 'Backend', items: ['Django / Django REST Framework', 'FastAPI', 'Laravel', 'REST APIs'] },
+  { title: 'Backend', items: ['Django / Django REST Framework', 'FastAPI', 'SQLAlchemy / Alembic', 'Laravel', 'REST APIs'] },
   { title: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS', 'shadcn/ui', 'styled-components'] },
   { title: 'Databases', items: ['PostgreSQL', 'pgvector', 'MySQL', 'Redis'] },
-  { title: 'DevOps & Cloud', items: ['Git & GitHub', 'CI/CD (GitHub Actions)', 'Docker', 'Vercel', 'Supabase', 'Neon', 'Linux (CI/deployment environments)'] },
+  { title: 'DevOps & Cloud', items: ['Git & GitHub', 'CI/CD (GitHub Actions)', 'Docker', 'Vercel', 'Railway', 'Supabase', 'Neon', 'Linux (CI/deployment environments)'] },
   {
     title: 'Security',
     items: [
-      'Authentication (JWT, Supabase Auth)',
+      'Authentication (JWT, Supabase Auth, TOTP MFA)',
       'Authorization / Row-Level Security',
       'Secure coding (integer money, input validation)',
       'OWASP awareness',
     ],
   },
-  { title: 'Testing', items: ['Unit testing (Vitest, Django test suite)', 'CI-driven regression testing', 'API testing'] },
+  { title: 'Testing', items: ['Unit testing (pytest, Vitest, Django test suite)', 'End-to-end testing (Playwright)', 'CI-driven regression testing', 'API testing'] },
   {
     title: 'AI-Assisted Development',
     items: [
